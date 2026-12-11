@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — the foundation of the "slick" look
+   ============================================================ */
+:root {
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.06), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.04);
+  --shadow-ring: 0 0 0 1px rgb(15 23 42 / 0.04);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* ============================================================
+   Reusable utility classes
+   ============================================================ */
+@layer components {
+  /* Card — use this everywhere instead of writing border+shadow+radius by hand */
+  .ui-card {
+    background-color: #ffffff;
+    border: 1px solid rgb(226 232 240);      /* slate-200 */
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 150ms ease-out, transform 150ms ease-out, border-color 150ms ease-out;
+  }
+
+  .ui-card-hover:hover {
+    box-shadow: var(--shadow-md);
+    border-color: rgb(203 213 225);           /* slate-300 */
+  }
+
+  /* Slightly denser card for stat tiles */
+  .ui-tile {
+    background-color: #ffffff;
+    border: 1px solid rgb(241 245 249);       /* slate-100 */
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 150ms ease-out, border-color 150ms ease-out;
+  }
+  .ui-tile:hover {
+    box-shadow: var(--shadow-md);
+    border-color: rgb(226 232 240);
+  }
+
+  /* Section heading */
+  .ui-heading {
+    color: #0f172a;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* Meta label — small uppercase gray text */
+  .ui-label {
+    color: #94a3b8;                            /* slate-400 */
+    font-size: 0.6875rem;                      /* 11px */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Primary button */
+  .ui-btn-primary {
+    background-color: #4f46e5;                 /* indigo-600 */
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    padding: 0.625rem 1rem;
+    transition: background-color 150ms ease-out, transform 100ms ease-out;
+  }
+  .ui-btn-primary:hover { background-color: #4338ca; }
+  .ui-btn-primary:active { transform: scale(0.98); }
+  .ui-btn-primary:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+  }
+
+  /* Ghost button — subtle, secondary action */
+  .ui-btn-ghost {
+    background-color: #ffffff;
+    color: #334155;
+    font-weight: 500;
+    border: 1px solid rgb(226 232 240);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.875rem;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  }
+  .ui-btn-ghost:hover {
+    background-color: #f8fafc;
+    border-color: rgb(203 213 225);
+  }
+
+  /* Status chip with dot */
+  .ui-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    border: 1px solid transparent;
+    line-height: 1.2;
+  }
+  .ui-chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+}
+
+/* Smooth scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
+
+/* Selection color */
+::selection {
+  background-color: #c7d2fe;                   /* indigo-200 */
+  color: #1e1b4b;
+}
